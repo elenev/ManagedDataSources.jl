@@ -1,0 +1,29 @@
+name = "ManagedDataSources"
+uuid = "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+authors = ["Vadim Elenev <elenev@users.noreply.github.com>"]
+version = "0.1.0"
+
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+FRED = "c96c195d-a69a-47bc-8acf-270fa3d7178f"
+HTTP = "cd3eb016-35fb-5094-929b-558a96fad6f3"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+WRDS = "01be1aad-4938-46f0-adad-3b8614061b76"
+
+[sources]
+FRED = {url = "https://github.com/elenev/FRED.jl", rev = "master"}
+WRDS = {url = "https://github.com/elenev/WRDS.jl", rev = "master"}
+
+[compat]
+CSV = "0.10"
+DataFrames = "1"
+HTTP = "1"
+JSON3 = "1"
+julia = "1.9"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
