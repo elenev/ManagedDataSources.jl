@@ -202,6 +202,8 @@ end
 FREDDataLocation(series_id::String) = FREDDataLocation(series_id, get(ENV, "FRED_API_KEY", ""))
 
 function load(loc::FREDDataLocation)
+    isempty(loc.api_key) && throw(ArgumentError(
+        "No FRED API key: pass one to FREDDataLocation or set the FRED_API_KEY environment variable"))
     conn = FREDConnection(api_key=loc.api_key)
     return get_fred_data(conn, loc.series_id)
 end
